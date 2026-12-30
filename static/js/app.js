@@ -13,6 +13,23 @@ document.addEventListener('DOMContentLoaded', () => {
     form.querySelector('[data-sample]')?.addEventListener('click', () => { input.value = sample; update(); input.focus(); });
     form.querySelector('[data-clear]')?.addEventListener('click', () => { input.value = ''; update(); input.focus(); });
     input.addEventListener('input', update);
+    const fileInput = form.querySelector('[data-import-request]');
+    fileInput?.addEventListener('change', async () => {
+      const file = fileInput.files[0];
+      const status = form.querySelector('[data-file-status]');
+      if (!file) return;
+      try {
+        if (!/\.(txt|md)$/i.test(file.name) || file.size > 40000) throw new Error('Choose a .txt or .md file under 40 KB.');
+        const text = await file.text();
+        if (!text.trim() || text.length > 10000) throw new Error('The request must contain 1–10,000 characters.');
+        input.value = text;
+        update();
+        status.textContent = 'Request imported. You can edit it before analysis.';
+      } catch (error) {
+        status.textContent = error.message || 'Unable to read the file.';
+      }
+      fileInput.value = '';
+    });
     if (form.matches('[data-analysis-form]')) {
       try {
         const saved = sessionStorage.getItem('briefready-draft');

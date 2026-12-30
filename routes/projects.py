@@ -3,12 +3,12 @@ from flask import Blueprint, render_template, request, redirect, url_for, abort,
 from flask_login import login_required, current_user
 from itsdangerous import URLSafeTimedSerializer, BadSignature
 from flask import current_app
-from models import db, Project
+from models import db, Project, BriefUpdate
 from services.analysis import analyze, validate_content
 from services.projects import snapshot, apply_content
 from services.export import make_pdf
 from services.providers import PROVIDERS, configured, analyse_with_provider
-from services.jobs import fingerprint
+from services.jobs import project_fingerprint
 
 projects = Blueprint('projects', __name__)
 
@@ -76,8 +76,14 @@ def save():
             original=draft['original'], title=draft['title'], client=draft['client'], draft=request.form['draft']), 400
     if draft.get('project_id'):
         project = owned(draft['project_id'])
-        if fingerprint(snapshot(project)) != draft.get('baseline'):
+        if project_fingerprint(project) != draft.get('baseline'):
             abort(409, 'This project changed while you analysed it. Start a new analysis.')
+        if project.original_request != draft['original']:
+            db.session.add(BriefUpdate(project_id=project.id, updated_content={
+                'original_request': project.original_request, 'brief': snapshot(project)}))
+            project.original_request = draft['original']
+            if project.pending_request == draft['original']:
+                project.pending_request = None
     else:
         project = Project(user_id=current_user.id, project_title=draft['title'], client_name=draft['client'],
                           original_request=draft['original'])

@@ -9,7 +9,7 @@ from models import db, Project, ClientReview, now
 from routes.projects import owned
 from services.analysis import validate_content
 from services.projects import snapshot, apply_content
-from services.jobs import fingerprint
+from services.jobs import project_fingerprint
 from services.providers import PROVIDERS, configured
 
 collaboration = Blueprint('collaboration', __name__)
@@ -19,6 +19,36 @@ collaboration = Blueprint('collaboration', __name__)
 @login_required
 def reanalyze(project_id):
     return render_template('reanalyze.html', project=owned(project_id), providers=PROVIDERS, configured=configured)
+
+
+@collaboration.route('/projects/<int:project_id>/request', methods=['GET', 'POST'])
+@login_required
+def edit_request(project_id):
+    project = owned(project_id)
+    if request.method == 'POST':
+        original = request.form.get('original', '')
+        upload = request.files.get('request_file')
+        try:
+            if upload and upload.filename:
+                if not upload.filename.lower().endswith(('.txt', '.md')):
+                    raise ValueError('Import a UTF-8 .txt or .md file.')
+                raw = upload.read(40001)
+                if len(raw) > 40000:
+                    raise ValueError('The request file is too large.')
+                original = raw.decode('utf-8-sig')
+            if not original.strip() or len(original) > 10000:
+                raise ValueError('Enter a request of up to 10,000 characters.')
+        except (ValueError, UnicodeError) as exc:
+            flash(str(exc), 'error')
+            return render_template('edit_request.html', project=project, original=original), 400
+        project.pending_request = original
+        db.session.commit()
+        flash('Request draft saved. Analyse it to update the brief.', 'success')
+        if request.form.get('intent') == 'analyse':
+            return redirect(url_for('collaboration.reanalyze', project_id=project.id))
+        return redirect(url_for('projects.view', project_id=project.id))
+    return render_template('edit_request.html', project=project,
+                           original=project.pending_request if project.pending_request is not None else project.original_request)
 
 
 def token_hash(token):
@@ -51,7 +81,7 @@ def invite(project_id):
     project = owned(project_id)
     token = secrets.token_urlsafe(32)
     review = ClientReview(project_id=project.id, token_hash=token_hash(token),
-        baseline_hash=fingerprint(snapshot(project)), expires_at=now() + timedelta(days=7))
+        baseline_hash=project_fingerprint(project), expires_at=now() + timedelta(days=7))
     db.session.add(review)
     db.session.commit()
     link = url_for('collaboration.client', _external=True,
@@ -68,7 +98,7 @@ def client():
     if review.status != 'Pending':
         return render_template('client_done.html')
     project = review.project
-    if fingerprint(snapshot(project)) != review.baseline_hash:
+    if project_fingerprint(project) != review.baseline_hash:
         return render_template('client_done.html', stale=True), 409
     packet = confirmed_packet(project)
     if request.form.get('action') == 'submit':
@@ -94,7 +124,7 @@ def review_response(project_id, review_id):
     project = owned(project_id)
     review = ClientReview.query.filter_by(id=review_id, project_id=project.id).first_or_404()
     return render_template('review_response.html', project=project, review=review,
-                           stale=fingerprint(snapshot(project)) != review.baseline_hash)
+                           stale=project_fingerprint(project) != review.baseline_hash)
 
 
 @collaboration.post('/projects/<int:project_id>/reviews/<int:review_id>/approve')
@@ -105,7 +135,7 @@ def approve(project_id, review_id):
     if review.status != 'Submitted' or not review.response or not review.response.get('agreed'):
         abort(409, 'This review is not ready for approval.')
     data = snapshot(project)
-    if fingerprint(data) != review.baseline_hash:
+    if project_fingerprint(project) != review.baseline_hash:
         abort(409, 'The brief changed after the invitation. Create a new review link.')
     texts = iter(review.response['confirmed_texts'])
     for requirement in data['requirements']:

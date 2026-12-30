@@ -1,0 +1,15 @@
+{% extends 'workspace.html' %}{% block title %}Edit request{% endblock %}
+{% block workspace_content %}<div class="kicker">REQUEST DRAFT</div><h1>Edit or import request</h1>
+<p>Save a draft or import a text file. The current brief stays unchanged until you analyse and save the revised request.</p>
+<form class="panel editor" method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label class="form-label" for="request-file">Import a UTF-8 text or Markdown file (optional)</label>
+<input class="form-control" id="request-file" type="file" name="request_file" accept=".txt,.md">
+<small>A selected file replaces the text below when you save.</small>
+<label class="form-label" for="request-text">Client request</label>
+<textarea class="form-control" id="request-text" name="original" rows="10" maxlength="10000" data-request>{{ original }}</textarea>
+<small data-count></small>
+<div class="row-actions mt-3"><button class="btn btn-primary" name="intent" value="save">Save draft</button>
+<button class="btn btn-outline-primary" name="intent" value="analyse">Save and analyse</button>
+<a class="btn btn-outline-secondary" href="{{ url_for('projects.view',project_id=project.id) }}">Back to brief</a></div>
+</form>{% endblock %}

@@ -32,6 +32,7 @@ class Project(db.Model):
     project_title = db.Column(db.String(120), nullable=False)
     client_name = db.Column(db.String(120), default='', nullable=False)
     original_request = db.Column(db.Text, nullable=False)
+    pending_request = db.Column(db.Text, nullable=True)
     summary = db.Column(db.Text, nullable=False, default='')
     created_at = db.Column(db.DateTime(timezone=True), default=now, nullable=False)
     updated_at = db.Column(db.DateTime(timezone=True), default=now, onupdate=now, nullable=False)

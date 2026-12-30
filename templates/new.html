@@ -8,6 +8,9 @@
 <div class="row-actions mt-3"><label class="form-label" for="original">Client request</label>
 <button class="btn btn-sm btn-outline-primary" type="button" data-sample>Load sample request</button></div>
 <textarea class="form-control" id="original" name="original" rows="9" maxlength="10000" required data-request>{{ original }}</textarea>
+<label class="form-label mt-2" for="import-request">Import request text</label>
+<input class="form-control" id="import-request" type="file" accept=".txt,.md" data-import-request>
+<small role="status" data-file-status></small>
 <div class="row-actions"><small data-count></small><button class="btn btn-sm btn-outline-secondary" type="button" data-clear>Clear request</button></div>
 {% include '_provider.html' %}
 {% include '_referral.html' %}

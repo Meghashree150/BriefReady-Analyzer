@@ -13,6 +13,11 @@ def fingerprint(data):
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def project_fingerprint(project):
+    from services.projects import snapshot
+    return fingerprint({'original': project.original_request, 'brief': snapshot(project)})
+
+
 def readiness(data):
     confirmed = sum(r['status'] == 'Confirmed' for r in data['requirements'])
     open_items = sum(r['status'] in ('Unclear', 'Missing') for r in data['requirements'])

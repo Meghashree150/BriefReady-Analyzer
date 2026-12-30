@@ -1,6 +1,7 @@
 {% extends 'workspace.html' %}{% block title %}{{ project.project_title }}{% endblock %}
 {% block workspace_content %}<div class="kicker">SAVED BRIEF</div><h1>{{ project.project_title }}</h1><p>{{ project.client_name or 'Client not specified' }}</p>
 <div class="row-actions"><a class="btn btn-primary" href="{{ url_for('projects.edit',project_id=project.id) }}">Edit brief</a>
+<a class="btn btn-outline-primary" href="{{ url_for('collaboration.edit_request',project_id=project.id) }}">Edit or import request</a>
 <a class="btn btn-outline-primary" href="{{ url_for('collaboration.reanalyze',project_id=project.id) }}">New analysis</a>
 <a class="btn btn-outline-primary" href="{{ url_for('projects.pdf',project_id=project.id) }}">Download PDF</a>
 <a class="btn btn-outline-primary" href="{{ url_for('collaboration.export',project_id=project.id) }}">Export project</a></div>

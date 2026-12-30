@@ -3,7 +3,10 @@
 <p>Review the new findings before saving. Your current brief stays unchanged until you save.</p>
 <form class="panel editor" action="{{ url_for('jobs.start') }}" method="post" data-analysis-form>
 <input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="project_id" value="{{ project.id }}">
-<label class="form-label">Original client request</label><p class="source-text">{{ project.original_request }}</p>
+{% if project.pending_request %}<input type="hidden" name="use_pending" value="yes">
+<label class="form-label">Saved request draft</label><p class="source-text">{{ project.pending_request }}</p>
+{% else %}<label class="form-label">Original client request</label><p class="source-text">{{ project.original_request }}</p>{% endif %}
+<a href="{{ url_for('collaboration.edit_request',project_id=project.id) }}">Edit or import request</a>
 {% include '_provider.html' %}
 <button class="btn btn-primary mt-3" type="submit">Analyse request</button>
 {% include '_progress.html' %}</form>{% endblock %}

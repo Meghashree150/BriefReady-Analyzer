@@ -25,6 +25,7 @@ URL. Never commit .env or database files.
 - Optional Google Gemini, OpenAI and Groq analysis with server-side API keys
 - Copy a prompt to Gemini, ChatGPT or Groq and import the JSON response for verification
 - Analysis progress, readiness scoring, project import/export and repeat analysis
+- Import request text or Markdown, edit and save a request draft, then reanalyse it
 - Expiring client review links, proposed edits and owner approval
 - Privacy details and consent before sending a request to an external provider
 - Exact source phrases, editable clarification questions and answers

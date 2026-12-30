@@ -10,6 +10,9 @@
 <label class="form-label" for="home-title">Project title</label><input class="form-control" id="home-title" name="title" maxlength="120" required placeholder="e.g. Bakery website">
 <div class="row-actions mt-3"><label class="form-label" for="home-request">Client request</label><button type="button" class="btn btn-sm btn-outline-primary" data-sample>Load sample request</button></div>
 <textarea class="form-control" id="home-request" name="original" rows="7" maxlength="10000" required data-request placeholder="Paste the original message here"></textarea>
+<label class="form-label mt-2" for="home-import">Import request text</label>
+<input class="form-control" id="home-import" type="file" accept=".txt,.md" data-import-request>
+<small role="status" data-file-status></small>
 <div class="row-actions"><small data-count></small><button type="button" class="btn btn-sm btn-outline-secondary" data-clear>Clear request</button></div>
 <p class="privacy-note">Your wording is preserved. Choose a provider and review privacy details before analysis.</p>
 <button class="btn btn-primary" type="submit">{{ 'Continue to analysis' if current_user.is_authenticated else 'Create account to continue' }}</button>

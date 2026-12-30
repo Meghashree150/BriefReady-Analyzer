@@ -4,7 +4,7 @@ import re
 from html import unescape
 from unittest.mock import patch
 
-from models import db, AnalysisJob, ClientReview, Project
+from models import db, AnalysisJob, ClientReview, Project, BriefUpdate
 from services.analysis import analyze
 from services.providers import analyse_with_provider
 from test_app import app, csrf, register
@@ -121,3 +121,33 @@ def test_manual_ai_referral(app):
     data['requirements'][0]['quote'] = 'invented quotation'
     form['ai_response'] = json.dumps(data)
     assert client.post('/analysis/import-ai', data=form).status_code == 400
+
+
+def test_request_draft_import_and_reanalyse(app, monkeypatch):
+    monkeypatch.setattr('services.jobs.Thread', ImmediateThread)
+    client = app.test_client()
+    register(client)
+    path = save_project(client)
+    token = csrf(client, path)
+    imported = client.post(path + '/request', data={'csrf': token, 'intent': 'analyse',
+        'original': 'ignored', 'request_file': (io.BytesIO(b'Build a bakery website.'), 'request.txt')},
+        content_type='multipart/form-data')
+    assert imported.status_code == 302 and imported.headers['Location'].endswith('/analyse')
+    with app.app_context():
+        project = Project.query.first()
+        assert project.pending_request == 'Build a bakery website.'
+        assert project.original_request == 'Build a modern website quickly.'
+        project_id = project.id
+    started = client.post('/analysis/start', data={'csrf': token, 'project_id': project_id,
+        'use_pending': 'yes', 'provider': 'local'}, headers={'X-Requested-With': 'XMLHttpRequest'})
+    status = client.get(started.json['status_url']).json
+    page = client.get(status['result_url']).get_data(as_text=True)
+    draft = unescape(re.search(r'name="draft" value="([^"]+)"', page).group(1))
+    saved = client.post('/save', data={'csrf': token, 'draft': draft, 'summary': 'Bakery site',
+        'req_text': ['Build a website'], 'req_kind': ['Deliverable'],
+        'req_status': ['Confirmed'], 'req_quote': ['website']})
+    assert saved.status_code == 302
+    with app.app_context():
+        project = Project.query.first()
+        assert project.original_request == 'Build a bakery website.' and project.pending_request is None
+        assert any('original_request' in update.updated_content for update in BriefUpdate.query.all())

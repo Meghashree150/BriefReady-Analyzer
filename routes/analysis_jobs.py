@@ -7,7 +7,7 @@ from routes.projects import owned, signer
 from services.projects import snapshot
 from services.providers import PROVIDERS, configured
 from services.analysis import validate_content
-from services.jobs import enqueue, fingerprint
+from services.jobs import enqueue, project_fingerprint
 
 jobs = Blueprint('jobs', __name__)
 
@@ -42,8 +42,9 @@ def start():
     baseline = None
     if project_id:
         project = owned(project_id)
-        title, client, original = project.project_title, project.client_name, project.original_request
-        baseline = fingerprint(snapshot(project))
+        title, client = project.project_title, project.client_name
+        original = project.pending_request if request.form.get('use_pending') == 'yes' and project.pending_request else project.original_request
+        baseline = project_fingerprint(project)
     else:
         title = request.form.get('title', '').strip()
         client = request.form.get('client', '').strip()
