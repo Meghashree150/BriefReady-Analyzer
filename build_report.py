@@ -44,11 +44,11 @@ story = [
     p('Local verification', 'Heading2'),
     p('Four automated tests passed using temporary SQLite databases. Coverage includes authentication, analysis, project creation, editing, deletion, PDF export, validation and user isolation. PostgreSQL deployment requires a separate smoke test.'),
     p('Deployment links', 'Heading2'),
-    p('Website: ' + (os.getenv('PUBLIC_URL') or 'Add the verified Render URL after deployment.')),
+    p('Website: ' + (os.getenv('PUBLIC_URL') or 'https://briefready-jrzz.onrender.com/')),
     p('Repository: ' + (os.getenv('REPO_URL') or 'https://github.com/Meghashree150/BriefReady-Analyzer')),
     p('Demonstration', 'Heading2'),
     p('Register, create a brief using the example request, review and edit the results, save it, update a checklist item, copy questions and download the PDF.'),
-    p('Add screenshots from the deployed application and verify both links before submitting.'),
+    p('Capture screenshots of the deployed dashboard and review workflow for the final submission.'),
 ]
 SimpleDocTemplate(str(OUT), pagesize=(612, 792), leftMargin=50, rightMargin=50,
                   topMargin=48, bottomMargin=48, title='BriefReady Round 2 Report').build(story)
