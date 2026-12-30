@@ -10,6 +10,11 @@ def home():
     return render_template('home.html')
 
 
+@main.get('/menu')
+def menu():
+    return render_template('menu.html')
+
+
 @main.get('/dashboard')
 @login_required
 def dashboard():

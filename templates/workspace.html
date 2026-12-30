@@ -1,7 +1,8 @@
 {% extends 'base.html' %}{% block content %}
-<div class="workspace-layout"><aside class="sidebar panel"><div class="kicker">WORKSPACE</div><nav aria-label="Workspace navigation">
+<div class="workspace-layout"><aside class="sidebar panel"><div class="sidebar-brand"><span class="team-badge">BX</span><span>BriefReady<small>Team ByteX</small></span></div><div class="kicker">WORKSPACE</div><nav aria-label="Workspace navigation">
+<a href="{{ url_for('main.menu') }}">Explore menu</a>
 <a href="{{ url_for('main.dashboard') }}">Dashboard</a><a href="{{ url_for('projects.new') }}">Create brief</a>
 <a href="{{ url_for('projects.history') }}">My projects</a><a href="{{ url_for('auth.settings') }}">Settings</a>
 <a href="{{ url_for('collaboration.import_project') }}">Import project</a>
 <form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn btn-outline-primary">Logout</button></form>
-</nav></aside><section class="workspace-main">{% block workspace_content %}{% endblock %}</section></div>{% endblock %}
+</nav><div class="sidebar-credit">Code of Duty Hackathon</div></aside><section class="workspace-main">{% block workspace_content %}{% endblock %}</section></div>{% endblock %}

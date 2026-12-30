@@ -7,6 +7,13 @@ from models import db, User
 auth = Blueprint('auth', __name__)
 
 
+def after_auth():
+    target = request.args.get('next', '')
+    if target.startswith('/') and not target.startswith('//') and chr(92) not in target and not any(ord(c) < 32 for c in target):
+        return redirect(target)
+    return redirect(url_for('projects.new') if request.args.get('draft') == '1' else url_for('main.dashboard'))
+
+
 @auth.route('/register', methods=['GET', 'POST'])
 def register():
     if current_user.is_authenticated:
@@ -33,7 +40,7 @@ def register():
             else:
                 session.clear()
                 login_user(user)
-                return redirect(url_for('projects.new') if request.args.get('draft') == '1' else url_for('main.dashboard'))
+                return after_auth()
     return render_template('auth.html', register=True)
 
 
@@ -48,7 +55,7 @@ def login():
         if user and len(password) <= 128 and user.check_password(password):
             session.clear()
             login_user(user)
-            return redirect(url_for('projects.new') if request.args.get('draft') == '1' else url_for('main.dashboard'))
+            return after_auth()
         flash('Email or password is incorrect.', 'error')
     return render_template('auth.html', register=False)
 

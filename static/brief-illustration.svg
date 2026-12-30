@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" fill="none">
+<defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f8ff"/><stop offset="1" stop-color="#8fb9ff"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cf5e2"/><stop offset="1" stop-color="#6a80ff"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#91baff" stroke-opacity=".18"/></pattern></defs>
+<rect width="480" height="260" rx="20" fill="url(#grid)"/>
+<circle cx="239" cy="131" r="104" stroke="#8bb9ff" stroke-opacity=".35" stroke-dasharray="4 7"/>
+<path d="M72 177l56-31m234-48 46-26M77 89l37-20m247 123 47-25" stroke="#86bfff" stroke-opacity=".55" stroke-width="2"/>
+<g transform="rotate(-9 240 130)"><rect x="146" y="40" width="186" height="194" rx="15" fill="#354a9d" stroke="#7895ff" stroke-width="2"/>
+<rect x="157" y="28" width="186" height="194" rx="15" fill="url(#paper)" stroke="#e9fbff" stroke-width="2"/>
+<rect x="175" y="47" width="49" height="8" rx="4" fill="#5268c0"/><rect x="175" y="67" width="132" height="7" rx="3.5" fill="#7289d1"/>
+<rect x="175" y="82" width="102" height="6" rx="3" fill="#829be0"/>
+<rect x="175" y="105" width="20" height="20" rx="6" fill="#3b58bd"/><path d="m180 115 4 4 7-9" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="205" y="111" width="103" height="7" rx="3.5" fill="#627bc7"/>
+<rect x="175" y="137" width="20" height="20" rx="6" fill="#5476c9"/><path d="m180 147 4 4 7-9" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="205" y="143" width="83" height="7" rx="3.5" fill="#627bc7"/>
+<rect x="175" y="169" width="20" height="20" rx="6" fill="#85a7e8"/><rect x="205" y="175" width="94" height="7" rx="3.5" fill="#627bc7"/></g>
+<g transform="rotate(10 343 170)"><rect x="316" y="145" width="57" height="52" rx="15" fill="#102657"/><rect x="314" y="140" width="57" height="52" rx="15" fill="url(#edge)"/><path d="m329 165 9 9 18-21" stroke="#183777" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="m108 115 4-10 4 10 10 4-10 4-4 10-4-10-10-4zM365 49l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#91f4df"/>
+</svg>

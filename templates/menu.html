@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Menu{% endblock %}
+{% block content %}
+<section class="menu-intro">
+  <div class="eyebrow-light"><span class="signal-dot"></span> TEAM BYTEX · CODE OF DUTY HACKATHON</div>
+  <h1>BriefReady menu</h1><p>Explore the workspace and find the right place to continue.</p>
+</section>
+<div class="menu-cards">
+{% set links = [('01','Workspace','View your activity and open decisions.', 'main.dashboard'),('02','Create brief','Paste or import a client request.', 'projects.new'),('03','My projects','Review, edit and export saved briefs.', 'projects.history'),('04','Import project','Restore a BriefReady project file.', 'collaboration.import_project')] %}
+{% for number,name,description,endpoint in links %}
+  <a class="menu-card" href="{{ url_for(endpoint) if current_user.is_authenticated else url_for('auth.login',next=url_for(endpoint)) }}"><span class="menu-number">{{ number }}</span><h2>{{ name }}</h2><p>{{ description }}</p><span class="menu-arrow" aria-hidden="true">→</span></a>
+{% endfor %}
+<a class="menu-card" href="{{ url_for('collaboration.privacy') }}"><span class="menu-number">05</span><h2>Privacy details</h2><p>See how requests and client reviews are handled.</p><span class="menu-arrow" aria-hidden="true">→</span></a>
+<a class="menu-card" href="{{ url_for('auth.settings') if current_user.is_authenticated else url_for('auth.login',next=url_for('auth.settings')) }}"><span class="menu-number">06</span><h2>Account settings</h2><p>Manage your workspace profile.</p><span class="menu-arrow" aria-hidden="true">→</span></a>
+</div>
+<section class="team-note"><div class="team-badge">BX</div><div><strong>BriefReady · Team ByteX · Code of Duty Hackathon</strong>
+<p>Requests are sent to the server for analysis and saved projects are stored in your account. External AI receives request text only when you choose and consent. Client invitations are created and shared manually.</p></div></section>
+{% endblock %}

@@ -7,9 +7,10 @@
 <script defer src="{{ url_for('static', filename='js/app.js') }}"></script></head>
 <body>
 <header class="site-header"><div class="container header-inner">
-<a class="brand" href="{{ url_for('main.home') }}"><img src="{{ url_for('static',filename='mark.svg') }}" width="38" height="38" alt="">BriefReady</a>
+<a class="brand" href="{{ url_for('main.home') }}"><img src="{{ url_for('static',filename='mark.svg') }}" width="38" height="38" alt=""><span>BriefReady<small>Team ByteX</small></span></a>
 <button class="menu-toggle btn btn-outline-primary" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
 <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+<a href="{{ url_for('main.menu') }}">Menu</a>
 {% if current_user.is_authenticated %}
 <a href="{{ url_for('main.dashboard') }}">Dashboard</a><a href="{{ url_for('projects.new') }}">Create brief</a>
 <a href="{{ url_for('projects.history') }}">My projects</a><a href="{{ url_for('auth.settings') }}">Settings</a>
@@ -23,5 +24,5 @@
 <div class="alert {{ 'alert-danger' if category == 'error' else 'alert-success' }}" role="alert">{{ message }}</div>
 {% endfor %}
 {% block content %}{% endblock %}</main>
-<footer class="container footer">BriefReady · Project requirements workspace · <a href="{{ url_for('collaboration.privacy') }}">Privacy details</a></footer>
+<footer class="container footer"><strong>BriefReady · Team ByteX · Code of Duty Hackathon</strong><span>Project requirements workspace · <a href="{{ url_for('collaboration.privacy') }}">Privacy details</a></span></footer>
 </body></html>
