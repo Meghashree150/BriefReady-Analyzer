@@ -155,12 +155,14 @@ def test_request_draft_import_and_reanalyse(app, monkeypatch):
 
 def test_branded_menu_and_login_redirect(app):
     client = app.test_client()
+    assert client.get('/').headers['Location'] == '/login'
     menu = client.get('/menu')
     assert menu.status_code == 200
     assert b'Team ByteX' in menu.data and b'Code of Duty Hackathon' in menu.data
     assert b'auth/login' not in menu.data
     assert client.get('/login').status_code == 200
     register(client)
+    assert client.get('/').headers['Location'] == '/dashboard'
     assert client.get('/dashboard').status_code == 200
     token = csrf(client, '/dashboard')
     client.post('/logout', data={'csrf': token})
