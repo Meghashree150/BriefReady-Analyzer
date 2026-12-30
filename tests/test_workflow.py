@@ -159,10 +159,14 @@ def test_branded_menu_and_login_redirect(app):
     menu = client.get('/menu')
     assert menu.status_code == 200
     assert b'Team ByteX' in menu.data and b'Code of Duty Hackathon' in menu.data
+    for path in ('/login', '/register', '/privacy', '/home'):
+        page = client.get(path)
+        assert b'Team ByteX' not in page.data and b'Code of Duty Hackathon' not in page.data
     assert b'auth/login' not in menu.data
     assert client.get('/login').status_code == 200
     register(client)
     assert client.get('/').headers['Location'] == '/dashboard'
+    assert b'Team ByteX' not in client.get('/dashboard').data
     assert client.get('/dashboard').status_code == 200
     token = csrf(client, '/dashboard')
     client.post('/logout', data={'csrf': token})

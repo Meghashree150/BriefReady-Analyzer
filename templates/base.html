@@ -7,7 +7,7 @@
 <script defer src="{{ url_for('static', filename='js/app.js') }}"></script></head>
 <body>
 <header class="site-header"><div class="container header-inner">
-<a class="brand" href="{{ url_for('main.index') }}"><img src="{{ url_for('static',filename='mark.svg') }}" width="38" height="38" alt=""><span>BriefReady<small>Team ByteX</small></span></a>
+<a class="brand" href="{{ url_for('main.index') }}"><img src="{{ url_for('static',filename='mark.svg') }}" width="38" height="38" alt=""><span>BriefReady</span></a>
 <button class="menu-toggle btn btn-outline-primary" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
 <nav id="main-nav" class="main-nav" aria-label="Main navigation">
 <a href="{{ url_for('main.menu') }}">Menu</a>
@@ -24,5 +24,5 @@
 <div class="alert {{ 'alert-danger' if category == 'error' else 'alert-success' }}" role="alert">{{ message }}</div>
 {% endfor %}
 {% block content %}{% endblock %}</main>
-<footer class="container footer"><strong>BriefReady · Team ByteX · Code of Duty Hackathon</strong><span>Project requirements workspace · <a href="{{ url_for('collaboration.privacy') }}">Privacy details</a></span></footer>
+<footer class="container footer"><strong>BriefReady</strong><span>Project requirements workspace · <a href="{{ url_for('collaboration.privacy') }}">Privacy details</a></span></footer>
 </body></html>

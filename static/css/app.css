@@ -104,7 +104,7 @@ blockquote{margin:8px 0 0;border-left:3px solid #aaa6ef;padding-left:12px;color:
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
-/* Team ByteX workspace */
+/* Workspace and account screens */
 .brand span,.sidebar-brand>span:last-child{display:grid;line-height:1.1}
 .brand small,.sidebar-brand small,.story-credit small{font-size:11px;letter-spacing:.7px;font-weight:650;color:var(--muted)}
 .auth-stage{display:grid;grid-template-columns:1.12fr .88fr;max-width:1000px;margin:28px auto 48px;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:white;box-shadow:0 20px 60px #25366c19}
