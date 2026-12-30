@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Client review{% endblock %}
+{% block content %}<div class="panel auth-panel"><h1>Client review</h1><p>Opening your private review link.</p>
+<form method="post" action="{{ url_for('collaboration.client') }}" data-client-gate>
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="token">
+<button class="btn btn-primary" type="submit">Open review</button></form>
+<noscript>JavaScript is required to open this private link.</noscript></div>{% endblock %}

@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, request, redirect, url_for, abort, flash, send_file
+import json
+from flask import Blueprint, render_template, request, redirect, url_for, abort, flash, send_file, Response
 from flask_login import login_required, current_user
 from itsdangerous import URLSafeTimedSerializer, BadSignature
 from flask import current_app
@@ -6,6 +7,8 @@ from models import db, Project
 from services.analysis import analyze, validate_content
 from services.projects import snapshot, apply_content
 from services.export import make_pdf
+from services.providers import PROVIDERS, configured, analyse_with_provider
+from services.jobs import fingerprint
 
 projects = Blueprint('projects', __name__)
 
@@ -27,14 +30,20 @@ def new():
     if request.method == 'POST':
         title = request.form.get('title', '').strip()
         client = request.form.get('client', '').strip()
-        original = request.form.get('original', '').strip()
-        if not title or len(title) > 120 or len(client) > 120 or not original or len(original) > 10000:
+        original = request.form.get('original', '')
+        if not title or len(title) > 120 or len(client) > 120 or not original.strip() or len(original) > 10000:
             flash('Enter a title and request within the displayed limits.', 'error')
             return render_template('new.html', title=title, client=client, original=original), 400
-        data = analyze(original)
+        provider = request.form.get('provider', 'local')
+        try:
+            data = analyse_with_provider(original, provider, request.form.get('consent') == 'yes')
+        except ValueError as exc:
+            flash(str(exc), 'error')
+            return render_template('new.html', title=title, client=client, original=original,
+                providers=PROVIDERS, configured=configured), 400
         token = signer().dumps(dict(user_id=current_user.id, title=title, client=client, original=original))
         return render_template('review.html', data=data, original=original, title=title, client=client, draft=token)
-    return render_template('new.html', title='', client='', original='')
+    return render_template('new.html', title='', client='', original='', providers=PROVIDERS, configured=configured)
 
 
 def read_content():
@@ -65,8 +74,13 @@ def save():
         flash(str(exc), 'error')
         return render_template('review.html', data=locals().get('data') or read_content(),
             original=draft['original'], title=draft['title'], client=draft['client'], draft=request.form['draft']), 400
-    project = Project(user_id=current_user.id, project_title=draft['title'], client_name=draft['client'],
-                      original_request=draft['original'])
+    if draft.get('project_id'):
+        project = owned(draft['project_id'])
+        if fingerprint(snapshot(project)) != draft.get('baseline'):
+            abort(409, 'This project changed while you analysed it. Start a new analysis.')
+    else:
+        project = Project(user_id=current_user.id, project_title=draft['title'], client_name=draft['client'],
+                          original_request=draft['original'])
     apply_content(project, data)
     flash('Brief saved.', 'success')
     return redirect(url_for('projects.view', project_id=project.id))

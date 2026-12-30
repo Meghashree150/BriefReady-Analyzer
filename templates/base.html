@@ -23,5 +23,5 @@
 <div class="alert {{ 'alert-danger' if category == 'error' else 'alert-success' }}" role="alert">{{ message }}</div>
 {% endfor %}
 {% block content %}{% endblock %}</main>
-<footer class="container footer">BriefReady · Project requirements workspace</footer>
+<footer class="container footer">BriefReady · Project requirements workspace · <a href="{{ url_for('collaboration.privacy') }}">Privacy details</a></footer>
 </body></html>

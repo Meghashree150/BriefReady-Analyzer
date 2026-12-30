@@ -33,7 +33,7 @@ def register():
             else:
                 session.clear()
                 login_user(user)
-                return redirect(url_for('main.dashboard'))
+                return redirect(url_for('projects.new') if request.args.get('draft') == '1' else url_for('main.dashboard'))
     return render_template('auth.html', register=True)
 
 
@@ -48,7 +48,7 @@ def login():
         if user and len(password) <= 128 and user.check_password(password):
             session.clear()
             login_user(user)
-            return redirect(url_for('main.dashboard'))
+            return redirect(url_for('projects.new') if request.args.get('draft') == '1' else url_for('main.dashboard'))
         flash('Email or password is incorrect.', 'error')
     return render_template('auth.html', register=False)
 

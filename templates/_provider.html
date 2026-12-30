@@ -1,0 +1,6 @@
+<label class="form-label" for="provider">Choose AI provider</label>
+<select class="form-select" id="provider" name="provider" data-provider>
+{% for key,label in providers.items() %}<option value="{{ key }}" {{ 'disabled' if not configured(key) else '' }}>{{ label }}{{ ' · not configured' if not configured(key) else '' }}</option>{% endfor %}
+</select>
+<div class="privacy-note"><strong>Your privacy</strong><p>Local analysis stays on this server. If you select an external provider, the request is sent to that provider for analysis. <a href="{{ url_for('collaboration.privacy') }}">Privacy details</a></p></div>
+<label class="consent" data-consent hidden><input type="checkbox" name="consent" value="yes"> I agree to send this request to the selected AI provider.</label>

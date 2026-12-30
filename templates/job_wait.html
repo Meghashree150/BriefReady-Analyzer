@@ -1,0 +1,6 @@
+{% extends 'workspace.html' %}{% block title %}Analysis progress{% endblock %}
+{% block workspace_content %}<div class="panel editor"><h1>Analysing request</h1>
+{% if job.stage == 'Failed' %}<p role="alert">{{ job.error }}</p>
+<a class="btn btn-primary" href="{{ url_for('projects.new') }}">Start again</a>
+{% else %}<div data-job-url="{{ url_for('jobs.status',job_id=job.id) }}">{% include '_progress.html' %}</div>
+<noscript><a href="{{ url_for('jobs.result',job_id=job.id) }}">Refresh progress</a></noscript>{% endif %}</div>{% endblock %}

@@ -1,0 +1,16 @@
+<details class="privacy-note">
+<summary>Refer this request to an AI tool</summary>
+<p>Copy the analysis prompt and open a tool. Paste it there yourself. Review the response, then paste its JSON here to verify and edit it. The request is shared when you paste it into the tool.</p>
+<textarea class="form-control" data-referral-prompt hidden readonly rows="7"></textarea>
+<div class="row-actions">
+<button type="button" class="btn btn-sm btn-outline-primary" data-copy-prompt>Copy analysis prompt</button>
+<a class="btn btn-sm btn-outline-primary" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini ↗</a>
+<a class="btn btn-sm btn-outline-primary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+<a class="btn btn-sm btn-outline-primary" href="https://console.groq.com/playground" target="_blank" rel="noopener noreferrer">Groq ↗</a>
+</div>
+<small role="status" data-referral-status></small>
+<textarea hidden data-referral-instructions>{{ referral_prompt }}</textarea>
+<label class="form-label mt-3" for="ai-response">AI response JSON</label>
+<textarea class="form-control" name="ai_response" id="ai-response" rows="5" maxlength="60000">{{ ai_response or '' }}</textarea>
+<button type="submit" class="btn btn-outline-primary mt-2" formaction="{{ url_for('jobs.import_ai') }}" data-import-ai>Verify and review response</button>
+</details>

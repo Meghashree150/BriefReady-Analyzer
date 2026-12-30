@@ -76,3 +76,33 @@ class BriefUpdate(db.Model):
     updated_content = db.Column(db.JSON, nullable=False)
     updated_at = db.Column(db.DateTime(timezone=True), default=now, nullable=False)
 
+
+class ClientReview(db.Model):
+    __tablename__ = 'client_reviews'
+    id = db.Column(db.Integer, primary_key=True)
+    project_id = db.Column(db.Integer, db.ForeignKey('projects.id', ondelete='CASCADE'), nullable=False, index=True)
+    token_hash = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    baseline_hash = db.Column(db.String(64), nullable=False)
+    status = db.Column(db.String(20), default='Pending', nullable=False)
+    response = db.Column(db.JSON, nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), default=now, nullable=False)
+    expires_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    project = db.relationship('Project', backref=db.backref('client_reviews', cascade='all, delete-orphan'))
+
+
+class AnalysisJob(db.Model):
+    __tablename__ = 'analysis_jobs'
+    id = db.Column(db.String(64), primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    project_id = db.Column(db.Integer, db.ForeignKey('projects.id', ondelete='CASCADE'), nullable=True)
+    title = db.Column(db.String(120), nullable=False)
+    client = db.Column(db.String(120), default='', nullable=False)
+    original = db.Column(db.Text, nullable=False)
+    provider = db.Column(db.String(20), nullable=False)
+    baseline_hash = db.Column(db.String(64), nullable=True)
+    stage = db.Column(db.String(30), default='Queued', nullable=False)
+    result = db.Column(db.JSON, nullable=True)
+    readiness = db.Column(db.Integer, nullable=True)
+    error = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), default=now, nullable=False)
+

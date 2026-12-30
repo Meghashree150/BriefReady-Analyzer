@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Review status{% endblock %}
+{% block content %}<div class="panel auth-panel"><h1>{{ 'Review changed' if stale else 'Review submitted' }}</h1>
+<p>{{ 'The brief has changed. Ask the owner for a new link.' if stale else 'Your response is with the project owner for approval.' }}</p></div>{% endblock %}

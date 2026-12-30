@@ -22,14 +22,37 @@ URL. Never commit .env or database files.
 - Registration, login, logout, hashed passwords and profile settings
 - Private user-owned projects, history, editing and confirmed deletion
 - Python rule-based analysis of explicit requests, vague words and missing decisions
+- Optional Google Gemini, OpenAI and Groq analysis with server-side API keys
+- Copy a prompt to Gemini, ChatGPT or Groq and import the JSON response for verification
+- Analysis progress, readiness scoring, project import/export and repeat analysis
+- Expiring client review links, proposed edits and owner approval
+- Privacy details and consent before sending a request to an external provider
 - Exact source phrases, editable clarification questions and answers
 - Editable deliverables checklist, clipboard copy and PDF export
 - Responsive Bootstrap 5 interface with custom CSS media queries
 - SQLAlchemy models, Flask-Migrate migrations and PostgreSQL support
 - CSRF validation, secure cookie settings in production and ownership checks
 
-Analysis runs locally using patterns. It can miss context or misunderstand a
-sentence. Review all results before sharing. It does not call a language model.
+Local analysis uses patterns and can miss context. Review all results before
+sharing. External AI results are checked for exact source quotes and editable
+before saving. Use the referral panel to copy a prompt into a tool manually.
+
+## Optional AI connections
+
+Set the following environment variables in your hosting dashboard or local
+.env file. Each provider is available when both its key and model are set.
+Choose model IDs supported by your provider account.
+
+    GEMINI_API_KEY=
+    GEMINI_MODEL=
+    OPENAI_API_KEY=
+    OPENAI_MODEL=
+    GROQ_API_KEY=
+    GROQ_MODEL=
+
+Keys stay on the server. Provider usage may incur charges. Users must consent
+before an API request is sent. Manual referrals share data only when the user
+pastes it into the external tool.
 
 ## Test
 

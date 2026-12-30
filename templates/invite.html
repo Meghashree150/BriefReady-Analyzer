@@ -1,0 +1,7 @@
+{% extends 'workspace.html' %}{% block title %}Client invitation{% endblock %}
+{% block workspace_content %}<div class="panel editor"><div class="kicker">CLIENT REVIEW</div><h1>Review link created</h1>
+<p>Anyone with this link can view the confirmed findings and questions for {{ project.project_title }}. The link expires in 7 days. Share it only with your client.</p>
+<label class="form-label" for="invite-link">Private review link</label><input class="form-control" id="invite-link" value="{{ link }}" readonly>
+<button class="btn btn-primary mt-3" type="button" data-copy-value="invite-link">Copy review link</button><span role="status" data-copy-status></span>
+<p class="mt-3">The client can propose wording changes and answer questions. You review and approve their response.</p>
+<a href="{{ url_for('projects.view',project_id=project.id) }}">Back to brief</a></div>{% endblock %}

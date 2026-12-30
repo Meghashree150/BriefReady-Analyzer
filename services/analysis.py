@@ -84,6 +84,10 @@ def validate_content(data, original):
         if not isinstance(data.get(key), list) or len(data[key]) > 100:
             raise ValueError('Too many entries or invalid data.')
     for row in data['requirements']:
+        if not isinstance(row, dict) or not isinstance(row.get('text'), str) or not row['text'].strip():
+            raise ValueError('Invalid requirement entry.')
+        if not isinstance(row.get('quote', ''), str):
+            raise ValueError('Invalid source quote.')
         if row.get('status') not in ('Confirmed', 'Unclear', 'Missing'):
             raise ValueError('Invalid requirement status.')
         if row.get('kind') not in ('Deliverable', 'Feature', 'Constraint', 'Date', 'Responsibility', 'Requirement', 'Ambiguity', 'Pages', 'Features', 'Audience', 'Content', 'Design', 'Technical', 'Deadline', 'Budget', 'Completion'):
@@ -95,7 +99,12 @@ def validate_content(data, original):
             if not isinstance(row, dict) or any(isinstance(v, str) and len(v) > 3000 for v in row.values()):
                 raise ValueError('An entry is too long or invalid.')
             field = {'requirements': 'text', 'questions': 'text', 'deliverables': 'name'}[group]
-            if not row.get(field, '').strip():
+            if not isinstance(row.get(field), str) or not row[field].strip():
                 raise ValueError('Every entry needs text.')
+            if group == 'questions' and not isinstance(row.get('answer', ''), str):
+                raise ValueError('Invalid answer.')
+            if group == 'deliverables' and (not isinstance(row.get('description', ''), str)
+                                            or not isinstance(row.get('completed', False), bool)):
+                raise ValueError('Invalid deliverable.')
     return data
 

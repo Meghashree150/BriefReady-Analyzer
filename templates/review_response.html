@@ -1,0 +1,10 @@
+{% extends 'workspace.html' %}{% block title %}Client response{% endblock %}
+{% block workspace_content %}<div class="kicker">CLIENT RESPONSE</div><h1>{{ project.project_title }}</h1><p>Status: {{ review.status }}</p>
+{% if review.response %}<div class="panel"><h2>Proposed confirmed wording</h2>
+{% for text in review.response.confirmed_texts %}<p>{{ text }}</p>{% endfor %}
+<h2>Client answers</h2>{% for answer in review.response.answers %}<p>{{ answer or 'No answer' }}</p>{% endfor %}</div>{% endif %}
+{% if stale %}<div class="alert alert-warning">The brief changed after this invitation. Create a new review link.</div>{% endif %}
+{% if review.status == 'Submitted' and not stale %}
+<form method="post" action="{{ url_for('collaboration.approve',project_id=project.id,review_id=review.id) }}">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn btn-primary mt-3">Approve changes</button></form>{% endif %}
+<a class="btn btn-outline-primary mt-3" href="{{ url_for('projects.view',project_id=project.id) }}">Back to brief</a>{% endblock %}

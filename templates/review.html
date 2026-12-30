@@ -20,7 +20,9 @@
 <label class="form-label">Status</label><select class="form-select" name="deliverable_done"><option value="0" {{ 'selected' if not d.completed else '' }}>Open</option><option value="1" {{ 'selected' if d.completed else '' }}>Completed</option></select></div>{% endmacro %}
 {% block workspace_content %}<div class="kicker">REVIEW</div><h1>Review your brief</h1><p>{{ title }}{% if client %} · {{ client }}{% endif %}</p>
 <div class="panel source-box"><h2>Original client request</h2><p class="source-text">{{ original }}</p></div>
-<form method="post" class="editor" action="{{ url_for('projects.edit',project_id=project.id) if project else url_for('projects.save') }}">
+{% if readiness is defined %}<div class="panel readiness"><strong>Readiness {{ readiness }}%</strong> · {{ provider }}
+<p>Share of findings marked Confirmed. Review open decisions before estimating work.</p></div>{% endif %}
+<form method="post" class="editor" action="{{ url_for('projects.save') if draft else url_for('projects.edit',project_id=project.id) }}">
 <input type="hidden" name="csrf" value="{{ session.csrf }}">{% if draft %}<input type="hidden" name="draft" value="{{ draft }}">{% endif %}
 <div class="panel"><h2>Project summary</h2><textarea class="form-control" name="summary" rows="4" maxlength="3000" required>{{ data.summary }}</textarea></div>
 {% for status in ['Confirmed','Unclear','Missing'] %}

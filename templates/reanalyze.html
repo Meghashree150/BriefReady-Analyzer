@@ -1,0 +1,9 @@
+{% extends 'workspace.html' %}{% block title %}New analysis{% endblock %}
+{% block workspace_content %}<div class="kicker">NEW ANALYSIS</div><h1>Analyse this request again</h1>
+<p>Review the new findings before saving. Your current brief stays unchanged until you save.</p>
+<form class="panel editor" action="{{ url_for('jobs.start') }}" method="post" data-analysis-form>
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="project_id" value="{{ project.id }}">
+<label class="form-label">Original client request</label><p class="source-text">{{ project.original_request }}</p>
+{% include '_provider.html' %}
+<button class="btn btn-primary mt-3" type="submit">Analyse request</button>
+{% include '_progress.html' %}</form>{% endblock %}

@@ -71,14 +71,25 @@ def create_app(test_config=None):
     from routes.auth import auth
     from routes.projects import projects
     from routes.main import main
+    from routes.analysis_jobs import jobs
+    from routes.collaboration import collaboration
+    from services.providers import PROVIDERS, configured, PROMPT
+
+    @app.context_processor
+    def provider_options():
+        return dict(providers=PROVIDERS, configured=configured, referral_prompt=PROMPT)
+
     app.register_blueprint(main)
     app.register_blueprint(auth)
     app.register_blueprint(projects)
+    app.register_blueprint(jobs)
+    app.register_blueprint(collaboration)
 
     @app.errorhandler(400)
     @app.errorhandler(403)
     @app.errorhandler(404)
     @app.errorhandler(413)
+    @app.errorhandler(409)
     def error_page(error):
         from flask import render_template
         return render_template('error.html', code=error.code, message=error.description), error.code

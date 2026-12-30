@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}Client review{% endblock %}
+{% block content %}<div class="panel editor mx-auto"><div class="kicker">CLIENT REVIEW</div><h1>{{ title }}</h1>
+<p>Review the confirmed findings and answer the questions. Your proposed changes need the project owner's approval.</p>
+<form method="post" action="{{ url_for('collaboration.client') }}">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="action" value="submit">
+<h2>Confirmed requirements</h2>
+{% for r in packet.confirmed %}<label class="form-label">Proposed wording</label>
+<textarea class="form-control" name="confirmed_text" maxlength="3000" required>{{ r.text }}</textarea>
+<blockquote>{{ r.quote }}</blockquote>{% else %}<p>No confirmed requirements.</p>{% endfor %}
+<h2 class="mt-4">Client questions</h2>
+{% for q in packet.questions %}<label class="form-label">{{ q.text }}</label><textarea class="form-control" name="answer" maxlength="3000" rows="2">{{ q.answer }}</textarea>{% endfor %}
+<label class="consent mt-3"><input type="checkbox" name="agree" value="yes" required> Agree</label>
+<button class="btn btn-primary mt-3" type="submit">Submit proposed changes</button></form></div>{% endblock %}

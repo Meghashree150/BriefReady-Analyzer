@@ -1,16 +1,22 @@
 {% extends 'base.html' %}{% block title %}Home{% endblock %}
 {% block content %}
 <section class="landing-hero"><div><div class="kicker">PROJECT REQUIREMENTS WORKSPACE</div>
-<h1>Turn Unclear Project Requests Into Clear Project Briefs</h1>
-<p>Stop guessing what your clients want. Transform incomplete project requirements into structured, actionable project briefs.</p>
-<a class="btn btn-light btn-lg" href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('auth.register') }}">Get started →</a></div>
-<div class="hero-sheet" aria-hidden="true"><span>BRIEF PREVIEW</span><b>Project overview</b><i>✓ Confirmed requirements</i><i>◷ Open questions</i><i>▤ Deliverables</i></div></section>
-<section id="features" class="section-block"><div class="kicker">CAPABILITIES</div><h2>Features</h2>
-<div class="feature-grid">
-{% for name,desc in [('Requirement Analysis','Extract stated project requirements with source quotes.'),('Ambiguity Detection','Flag vague expressions that need clarification.'),('Missing Information Detection','Identify decisions the request leaves open.'),('Smart Clarification Questions','Prepare questions for the client to review.'),('Deliverables Checklist','Track confirmed deliverables as work progresses.')] %}
-<article class="panel"><span class="feature-icon">{{ '%02d'|format(loop.index) }}</span><h3>{{ name }}</h3><p>{{ desc }}</p></article>{% endfor %}
+<h1>Turn client requests into clear project briefs</h1>
+<p>Paste a request, check what is confirmed, and prepare questions for the client.</p>
 </div></section>
-<section id="how" class="section-block"><div class="kicker">WORKFLOW</div><h2>How it works</h2>
-<div class="feature-grid three">{% for name in ['Paste the client request','Analyze the requirements','Generate and save the project brief'] %}
-<article class="panel"><span class="feature-icon">{{ loop.index }}</span><h3>{{ name }}</h3></article>{% endfor %}</div></section>
+<section class="section-block panel editor">
+<h2>Start with a client request</h2>
+<form data-guest-draft data-authenticated="{{ 'yes' if current_user.is_authenticated else 'no' }}" data-new-url="{{ url_for('projects.new') }}" data-register-url="{{ url_for('auth.register',draft=1) }}" data-login-url="{{ url_for('auth.login',draft=1) }}">
+<label class="form-label" for="home-title">Project title</label><input class="form-control" id="home-title" name="title" maxlength="120" required placeholder="e.g. Bakery website">
+<div class="row-actions mt-3"><label class="form-label" for="home-request">Client request</label><button type="button" class="btn btn-sm btn-outline-primary" data-sample>Load sample request</button></div>
+<textarea class="form-control" id="home-request" name="original" rows="7" maxlength="10000" required data-request placeholder="Paste the original message here"></textarea>
+<div class="row-actions"><small data-count></small><button type="button" class="btn btn-sm btn-outline-secondary" data-clear>Clear request</button></div>
+<p class="privacy-note">Your wording is preserved. Choose a provider and review privacy details before analysis.</p>
+<button class="btn btn-primary" type="submit">{{ 'Continue to analysis' if current_user.is_authenticated else 'Create account to continue' }}</button>
+{% if not current_user.is_authenticated %}<button class="btn btn-outline-primary" type="button" data-guest-login>Login to continue</button>{% endif %}
+</form></section>
+<section id="features" class="section-block"><h2>Features</h2><div class="feature-grid">
+{% for name,desc in [('Confirmed requirements','Review stated details with source quotations.'),('Open decisions','Find vague language and missing decisions.'),('Client review','Edit the brief and invite answers for approval.')] %}
+<article class="panel"><h3>{{ name }}</h3><p>{{ desc }}</p></article>{% endfor %}</div></section>
+<section id="how" class="section-block"><h2>How it works</h2><p>Paste the request, review the findings, then save or share the confirmed brief.</p></section>
 {% endblock %}

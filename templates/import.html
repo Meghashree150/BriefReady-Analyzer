@@ -1,0 +1,5 @@
+{% extends 'workspace.html' %}{% block title %}Import project{% endblock %}
+{% block workspace_content %}<div class="panel editor"><h1>Import project</h1><p>Upload a BriefReady JSON export. It will be saved as a new project under your account.</p>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label class="form-label" for="file">Project JSON file</label><input class="form-control" type="file" id="file" name="project_file" accept=".json,application/json" required>
+<button class="btn btn-primary mt-3">Import project</button></form></div>{% endblock %}
