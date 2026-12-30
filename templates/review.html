@@ -1,0 +1,37 @@
+{% extends 'workspace.html' %}{% block title %}Review brief{% endblock %}
+{% macro requirement(r) %}
+<div class="edit-row panel" data-row>
+<div class="row-actions"><strong>Requirement</strong><button type="button" class="btn btn-sm btn-outline-danger" data-remove>Remove</button></div>
+<label class="form-label">Requirement text</label><textarea class="form-control" name="req_text" rows="2" required>{{ r.text }}</textarea>
+<div class="field-grid"><div><label class="form-label">Status</label><select class="form-select" name="req_status">
+{% for s in ['Confirmed','Unclear','Missing'] %}<option {{ 'selected' if r.status == s else '' }}>{{ s }}</option>{% endfor %}</select></div>
+<div><label class="form-label">Category</label><select class="form-select" name="req_kind">
+{% for k in ['Deliverable','Feature','Constraint','Date','Responsibility','Requirement','Ambiguity','Pages','Features','Audience','Content','Design','Technical','Deadline','Budget','Completion'] %}<option {{ 'selected' if r.kind == k else '' }}>{{ k }}</option>{% endfor %}</select></div></div>
+<label class="form-label">Exact source phrase</label><textarea class="form-control" name="req_quote" rows="2">{{ r.quote }}</textarea>
+</div>{% endmacro %}
+{% macro question(q) %}<div class="edit-row panel" data-row>
+<div class="row-actions"><strong>Question</strong><button type="button" class="btn btn-sm btn-outline-danger" data-remove>Remove</button></div>
+<label class="form-label">Question</label><textarea class="form-control" name="question_text" rows="2" required>{{ q.text }}</textarea>
+<label class="form-label">Client answer (optional)</label><input class="form-control" name="question_answer" value="{{ q.answer }}"></div>{% endmacro %}
+{% macro deliverable(d) %}<div class="edit-row panel" data-row>
+<div class="row-actions"><strong>Deliverable</strong><button type="button" class="btn btn-sm btn-outline-danger" data-remove>Remove</button></div>
+<label class="form-label">Name</label><input class="form-control" name="deliverable_name" value="{{ d.name }}" required>
+<label class="form-label">Description</label><input class="form-control" name="deliverable_description" value="{{ d.description }}">
+<label class="form-label">Status</label><select class="form-select" name="deliverable_done"><option value="0" {{ 'selected' if not d.completed else '' }}>Open</option><option value="1" {{ 'selected' if d.completed else '' }}>Completed</option></select></div>{% endmacro %}
+{% block workspace_content %}<div class="kicker">REVIEW</div><h1>Review your brief</h1><p>{{ title }}{% if client %} · {{ client }}{% endif %}</p>
+<div class="panel source-box"><h2>Original client request</h2><p class="source-text">{{ original }}</p></div>
+<form method="post" class="editor" action="{{ url_for('projects.edit',project_id=project.id) if project else url_for('projects.save') }}">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">{% if draft %}<input type="hidden" name="draft" value="{{ draft }}">{% endif %}
+<div class="panel"><h2>Project summary</h2><textarea class="form-control" name="summary" rows="4" maxlength="3000" required>{{ data.summary }}</textarea></div>
+{% for status in ['Confirmed','Unclear','Missing'] %}
+<section class="panel result-section"><h2><span class="status {{ status|lower }}">{{ status }}</span> requirements</h2>
+<div data-list="{{ status }}">{% for r in data.requirements if r.status == status %}{{ requirement(r) }}{% endfor %}</div>
+<button type="button" class="btn btn-outline-primary" data-add="{{ status }}">Add requirement</button>
+<template id="template-{{ status }}">{{ requirement({'text':'','kind':'Requirement','status':status,'quote':''}) }}</template></section>
+{% endfor %}
+<section class="panel result-section"><h2>Client clarification questions</h2><div data-list="questions">{% for q in data.questions %}{{ question(q) }}{% endfor %}</div>
+<button type="button" class="btn btn-outline-primary" data-add="questions">Add question</button><template id="template-questions">{{ question({'text':'','answer':''}) }}</template></section>
+<section class="panel result-section"><h2>Deliverables checklist</h2><p>Keep confirmed deliverables here. Add any suggested work only after client approval.</p>
+<div data-list="deliverables">{% for d in data.deliverables %}{{ deliverable(d) }}{% endfor %}</div>
+<button type="button" class="btn btn-outline-primary" data-add="deliverables">Add deliverable</button><template id="template-deliverables">{{ deliverable({'name':'','description':'','completed':false}) }}</template></section>
+<button class="btn btn-primary mt-3" type="submit">Save changes</button></form>{% endblock %}

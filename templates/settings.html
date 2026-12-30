@@ -1,0 +1,5 @@
+{% extends 'workspace.html' %}{% block title %}Settings{% endblock %}
+{% block workspace_content %}<div class="kicker">PROFILE</div><h1>Settings</h1><form class="panel editor" method="post">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><label class="form-label" for="name">Full name</label>
+<input class="form-control" id="name" name="full_name" value="{{ current_user.full_name }}" maxlength="120" required>
+<label class="form-label">Email</label><p>{{ current_user.email }}</p><button class="btn btn-primary">Save profile</button></form>{% endblock %}

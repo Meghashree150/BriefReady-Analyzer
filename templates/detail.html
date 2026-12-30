@@ -1,0 +1,14 @@
+{% extends 'workspace.html' %}{% block title %}{{ project.project_title }}{% endblock %}
+{% block workspace_content %}<div class="kicker">SAVED BRIEF</div><h1>{{ project.project_title }}</h1><p>{{ project.client_name or 'Client not specified' }}</p>
+<div class="row-actions"><a class="btn btn-primary" href="{{ url_for('projects.edit',project_id=project.id) }}">Edit brief</a>
+<a class="btn btn-outline-primary" href="{{ url_for('projects.pdf',project_id=project.id) }}">Download PDF</a>
+<button class="btn btn-outline-primary" type="button" data-copy="brief-copy">Copy brief</button></div><span role="status" data-copy-status></span>
+<div id="brief-copy" class="brief-content"><section class="panel result-section"><h2>Project summary</h2><p>{{ data.summary }}</p></section>
+{% for status in ['Confirmed','Unclear','Missing'] %}<section class="panel result-section"><h2><span class="status {{ status|lower }}">{{ status }}</span> requirements</h2>
+{% for r in data.requirements if r.status == status %}<article class="read-row"><strong>{{ r.text }}</strong><small>{{ r.kind }}</small>
+{% if r.quote %}<blockquote>“{{ r.quote }}”</blockquote>{% endif %}</article>{% else %}<p>None identified.</p>{% endfor %}</section>{% endfor %}
+<section class="panel result-section"><h2>Client clarification questions</h2><button class="btn btn-sm btn-outline-primary" type="button" data-copy="questions-copy">Copy questions</button>
+<div id="questions-copy"><ol>{% for q in data.questions %}<li>{{ q.text }}{% if q.answer %} — {{ q.answer }}{% endif %}</li>{% endfor %}</ol></div></section>
+<section class="panel result-section"><h2>Deliverables checklist</h2>{% for d in data.deliverables %}<p>{{ '☑' if d.completed else '☐' }} {{ d.name }}{% if d.description %} — {{ d.description }}{% endif %}</p>{% else %}<p>No confirmed deliverables.</p>{% endfor %}
+<a class="btn btn-sm btn-outline-primary" href="{{ url_for('projects.edit',project_id=project.id) }}">Update checklist</a></section>
+<section class="panel result-section"><h2>Original client request</h2><p class="source-text">{{ project.original_request }}</p></section></div>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'workspace.html' %}{% block title %}Create brief{% endblock %}
+{% block workspace_content %}<div class="kicker">STEP 01</div><h1>Create a brief</h1><p>Paste the client's original request to begin analysis.</p>
+<form class="panel editor" method="post" data-loading><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label class="form-label" for="title">Project title</label><input class="form-control" id="title" name="title" value="{{ title }}" maxlength="120" required>
+<label class="form-label" for="client">Client name (optional)</label><input class="form-control" id="client" name="client" value="{{ client }}" maxlength="120">
+<label class="form-label" for="original">Original client request</label>
+<textarea class="form-control" id="original" name="original" rows="9" maxlength="10000" required>{{ original }}</textarea>
+<div class="row-actions mt-3"><button class="btn btn-primary" type="submit">Analyze request</button><button class="btn btn-outline-secondary" type="reset">Clear</button></div>
+<span role="status" data-loading-status hidden>Analyzing request…</span></form>{% endblock %}

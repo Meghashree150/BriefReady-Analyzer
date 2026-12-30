@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BriefReady{% endblock %} · BriefReady</title>
+<link rel="icon" href="{{ url_for('static', filename='mark.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<script defer src="{{ url_for('static', filename='js/app.js') }}"></script></head>
+<body>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="{{ url_for('main.home') }}"><img src="{{ url_for('static',filename='mark.svg') }}" width="38" height="38" alt="">BriefReady</a>
+<button class="menu-toggle btn btn-outline-primary" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<nav id="main-nav" class="main-nav" aria-label="Main navigation">
+{% if current_user.is_authenticated %}
+<a href="{{ url_for('main.dashboard') }}">Dashboard</a><a href="{{ url_for('projects.new') }}">Create brief</a>
+<a href="{{ url_for('projects.history') }}">My projects</a><a href="{{ url_for('auth.settings') }}">Settings</a>
+<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn btn-outline-primary">Logout</button></form>
+{% else %}
+<a href="{{ url_for('main.home') }}">Home</a><a href="{{ url_for('main.home') }}#features">Features</a><a href="{{ url_for('main.home') }}#how">How it works</a>
+<a href="{{ url_for('auth.login') }}">Login</a><a class="btn btn-primary" href="{{ url_for('auth.register') }}">Get started</a>
+{% endif %}</nav></div></header>
+<main class="container page">
+{% for category,message in get_flashed_messages(with_categories=true) %}
+<div class="alert {{ 'alert-danger' if category == 'error' else 'alert-success' }}" role="alert">{{ message }}</div>
+{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer class="container footer">BriefReady · Project requirements workspace</footer>
+</body></html>

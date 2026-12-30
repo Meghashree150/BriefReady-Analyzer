@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Error {{ code }}{% endblock %}
+{% block content %}<div class="panel editor"><h1>Request {{ code }}</h1><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('main.home') }}">Home</a></div>{% endblock %}

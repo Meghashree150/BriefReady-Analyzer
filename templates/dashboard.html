@@ -1,0 +1,7 @@
+{% extends 'workspace.html' %}{% block title %}Dashboard{% endblock %}
+{% block workspace_content %}<div class="kicker">DASHBOARD</div><h1>Welcome, {{ current_user.full_name }}</h1>
+<p>Review your project activity and open decisions.</p>
+<a class="btn btn-primary" href="{{ url_for('projects.new') }}">Create new brief</a>
+<div class="stats-grid">{% for label,value in [('Projects analyzed',stats.projects),('Saved briefs',stats.briefs),('Pending questions',stats.pending),('Completed deliverables',stats.completed)] %}
+<div class="panel stat"><span>{{ label }}</span><strong>{{ value }}</strong></div>{% endfor %}</div>
+<h2>Recent projects</h2>{% include '_projects.html' %}{% endblock %}
